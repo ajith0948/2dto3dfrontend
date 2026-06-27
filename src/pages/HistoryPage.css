@@ -1,0 +1,126 @@
+/* HistoryPage.css */
+
+.history-page { padding-top: 40px; }
+
+.history-header { margin-bottom: 32px; }
+.history-title { font-size: 2rem; font-weight: 700; color: #f0f4ff; margin-bottom: 8px; }
+.history-sub { color: #94a3b8; font-size: 0.9rem; }
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.stat-val {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Loading skeletons */
+.history-loading { display: flex; flex-direction: column; gap: 12px; }
+.history-skeleton { height: 60px; border-radius: 12px; }
+
+/* Empty state */
+.history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 80px;
+  text-align: center;
+}
+
+.history-empty p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.history-empty span {
+  font-size: 0.875rem;
+  color: #4a5568;
+}
+
+/* Table */
+.history-table {
+  overflow: hidden;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead { border-bottom: 1px solid rgba(99, 120, 255, 0.12); }
+
+th {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+td {
+  padding: 14px 20px;
+  font-size: 0.875rem;
+  color: #94a3b8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+tr:last-child td { border-bottom: none; }
+
+tr:hover td { background: rgba(99, 120, 255, 0.03); }
+
+.mono {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #6378ff;
+  letter-spacing: 0.04em;
+}
+
+.file-cell {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e2e8f0;
+}
+
+.date-cell { white-space: nowrap; }
+
+.action-btns { display: flex; gap: 8px; }
+
+.btn-sm {
+  padding: 6px 12px !important;
+  font-size: 0.75rem !important;
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #ef4444 !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}

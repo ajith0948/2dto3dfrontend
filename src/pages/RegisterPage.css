@@ -1,0 +1,7 @@
+/* RegisterPage.css */
+@import './LoginPage.css';
+
+/* Custom adjustments for registration page */
+.login-card {
+  max-width: 480px; /* Slightly wider for registration forms */
+}

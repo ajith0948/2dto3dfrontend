@@ -1,0 +1,548 @@
+/* ═══════════════════════════════════════════════════════════
+   StandaloneViewer.css - Full-Screen CAD 3D Workspace Styles
+   ═══════════════════════════════════════════════════════════ */
+
+.standalone-page {
+  padding: 24px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 120px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.standalone-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.standalone-title {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.standalone-sub {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ── Main Layout (Initial State) ─────────────────────────── */
+.standalone-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.viewer-pane {
+  min-height: 520px;
+  height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Dropzone Styles ────────────────────────────────────── */
+.standalone-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 520px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  padding: 40px;
+  text-align: center;
+  background: rgba(13, 17, 38, 0.4);
+}
+
+.standalone-dropzone:hover, .standalone-dropzone.dragover {
+  border-color: var(--accent-blue);
+  background: rgba(99, 120, 255, 0.05);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.dropzone-large-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(99, 120, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  margin-bottom: 24px;
+  transition: all var(--transition-normal);
+}
+
+.standalone-dropzone:hover .dropzone-large-icon {
+  background: var(--grad-primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.dropzone-large-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dropzone-large-sub {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.supported-badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.format-badge-pill {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.standalone-dropzone:hover .format-badge-pill {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+/* ── Sidebar Details (Initial State) ────────────────────── */
+.standalone-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+}
+
+.detail-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+/* ── Full-Screen CAD Studio Layout ──────────────────────── */
+.standalone-page.has-files {
+  position: fixed;
+  top: 64px; /* Directly under header */
+  left: 0;
+  right: 0;
+  bottom: 37px; /* Directly above status bar */
+  width: 100vw;
+  height: calc(100vh - 101px);
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 90;
+  background: #04050d;
+  overflow: hidden;
+}
+
+.cad-studio-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer-pane.full-screen-pane {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+/* Floating Glass Panels */
+.glass-panel {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  z-index: 95;
+  background: rgba(10, 11, 22, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(99, 120, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.files-sidebar {
+  left: 20px;
+  width: 300px;
+}
+
+.files-sidebar.collapsed {
+  transform: translateX(-320px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.details-sidebar {
+  right: 20px;
+  width: 320px;
+}
+
+.details-sidebar.collapsed {
+  transform: translateX(340px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Sidebar Toggle Handles */
+.toggle-handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 60px;
+  background: rgba(13, 17, 38, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(99, 120, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  z-index: 99;
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s, border-color 0.2s, transform 0.2s;
+  pointer-events: auto !important; /* Ensure click works even if panel is collapsed */
+}
+
+.toggle-handle:hover {
+  background: #6378ff;
+  border-color: #6378ff;
+}
+
+.left-toggle {
+  left: 320px;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+.left-toggle.collapsed {
+  left: 20px;
+  border-radius: 10px;
+  border-left: 1px solid rgba(99, 120, 255, 0.25);
+}
+
+.right-toggle {
+  right: 340px;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+}
+
+.right-toggle.collapsed {
+  right: 20px;
+  border-radius: 10px;
+  border-right: 1px solid rgba(99, 120, 255, 0.25);
+}
+
+/* Panel Header & Footer */
+.panel-header {
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panel-title-row h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.file-count-badge {
+  background: rgba(99, 120, 255, 0.15);
+  border: 1px solid rgba(99, 120, 255, 0.3);
+  color: #6378ff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.sidebar-scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  scrollbar-width: thin;
+}
+
+.sidebar-scroll-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll-content::-webkit-scrollbar-thumb {
+  background: rgba(99, 120, 255, 0.2);
+  border-radius: 2px;
+}
+
+.panel-footer {
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-model-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 8px;
+}
+
+.clear-all-btn {
+  width: 100%;
+  justify-content: center;
+  color: var(--accent-red) !important;
+}
+
+.clear-all-btn:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* Loaded Files List */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.file-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.file-list-item:hover {
+  background: rgba(99, 120, 255, 0.05);
+  border-color: rgba(99, 120, 255, 0.15);
+}
+
+.file-list-item.active {
+  background: rgba(99, 120, 255, 0.12);
+  border-color: rgba(99, 120, 255, 0.3);
+  box-shadow: 0 0 15px rgba(99, 120, 255, 0.05);
+}
+
+.file-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: var(--text-secondary);
+}
+
+.file-list-item.active .file-badge {
+  background: #6378ff;
+  border-color: #6378ff;
+  color: white;
+}
+
+.file-name-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.file-list-item.active .file-name-text {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.item-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.eye-btn.visible {
+  color: var(--accent-cyan);
+}
+
+.eye-btn.hidden {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-red);
+}
+
+/* CAD Details Sidebar */
+.details-section {
+  margin-bottom: 24px;
+}
+
+.details-section:last-child {
+  margin-bottom: 0;
+}
+
+.section-subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  border-left: 2px solid var(--accent-purple);
+  padding-left: 8px;
+}
+
+.details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+}
+
+.field-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.field-val {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+.text-cyan {
+  color: var(--accent-cyan) !important;
+}
+
+.mono {
+  font-family: monospace;
+  letter-spacing: 0.02em;
+}
+
+.details-loading-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+}
+
+.no-active-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Animations */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.text-purple {
+  color: var(--accent-purple);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive CAD UI ─────────────────────────────────── */
+@media (max-width: 992px) {
+  .standalone-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .files-sidebar {
+    left: 10px;
+    width: 260px;
+  }
+  
+  .details-sidebar {
+    right: 10px;
+    width: 260px;
+  }
+}

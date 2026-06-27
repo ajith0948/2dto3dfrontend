@@ -1,0 +1,300 @@
+/* ═══════════════════════════════════════════════════════════
+   ModelViewer.css - Premium Glassmorphic 3D Controller
+   ═══════════════════════════════════════════════════════════ */
+
+.model-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  background: radial-gradient(circle at center, #0d1226 0%, #070811 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.model-viewer-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── UI Control Overlays ────────────────────────────────── */
+.viewer-ui-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  z-index: 10;
+}
+
+.viewer-ui-overlay * {
+  pointer-events: auto;
+}
+
+/* ── Top Bar ────────────────────────────────────────────── */
+.viewer-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.viewer-stats-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  background: rgba(13, 17, 38, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 120, 255, 0.2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.stat-item span:last-child {
+  font-family: monospace;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.viewer-presets-panel {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── Floating Controls Sidebar ──────────────────────────── */
+.viewer-sidebar-controls {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 180px;
+}
+
+.control-group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(13, 17, 38, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 120, 255, 0.15);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.group-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Button Options Grids */
+.option-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.opt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.opt-btn:hover {
+  background: rgba(99, 120, 255, 0.08);
+  border-color: rgba(99, 120, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.opt-btn.active {
+  background: rgba(99, 120, 255, 0.2);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+  box-shadow: 0 0 10px rgba(99, 120, 255, 0.2);
+}
+
+.opt-btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.opt-btn-full:hover {
+  background: rgba(99, 120, 255, 0.08);
+  border-color: rgba(99, 120, 255, 0.2);
+  color: var(--text-primary);
+}
+
+.opt-btn-full.active {
+  background: rgba(99, 120, 255, 0.25);
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+  box-shadow: 0 0 10px rgba(99, 120, 255, 0.2);
+}
+
+/* Sliders */
+.slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.viewer-slider {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.viewer-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  transition: all var(--transition-fast);
+}
+
+.viewer-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: var(--accent-purple);
+}
+
+/* ── Loading Overlay ────────────────────────────────────── */
+.viewer-loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 8, 17, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.viewer-loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.viewer-loading-spinner {
+  color: var(--accent-blue);
+  filter: drop-shadow(0 0 8px rgba(99,120,255,0.4));
+}
+
+.viewer-loading-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.viewer-loading-sub {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ── Camera Snaps Bar ───────────────────────────────────── */
+.viewer-camera-snaps {
+  display: flex;
+  gap: 4px;
+  background: rgba(13, 17, 38, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 120, 255, 0.2);
+  padding: 4px;
+  border-radius: var(--radius-md);
+}
+
+.snap-btn {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.snap-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+  .viewer-ui-overlay {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .viewer-sidebar-controls {
+    position: static;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+}

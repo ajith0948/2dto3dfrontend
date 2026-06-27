@@ -30,7 +30,6 @@ export default function LoginPage({ onLoginSuccess, onNavigate }) {
             {
               theme: 'filled_blue',
               size: 'large',
-              width: '100%',
               text: 'signin_with',
               shape: 'rectangular',
             }
